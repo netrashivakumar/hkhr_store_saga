@@ -32,7 +32,7 @@ def fake_tools(scenario):
         "get_order_status": scenario["status_result"],
         "get_order_events": scenario["events_result"],
     }
-    return lambda name, arguments: results[name]
+    return lambda name, arguments: results.get(name, "No runbook entry is available in this eval.")
 
 
 def main():
