@@ -617,6 +617,33 @@ An agent built on Claude (Anthropic API) that investigates orders: why one is st
 - `search_runbook`: finds the matching section of the runbook (keyword search).
 - `republish_order_placed`: re-sends an OrderPlaced event for a stuck order. Approval required.
 
+### How the agent uses its tools
+
+You ask a question, the agent chooses which tools to call, and each tool result goes back to the agent before it answers. Only the write tool needs human approval, and every action is written to the audit log.
+
+![How the AI agent uses its tools](docs/agent-tools-diagram.png)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    You(["You ask a question"]) --> Agent["AI agent<br/>Claude, through the Anthropic API"]
+    Agent --> Status["get_order_status<br/>reads the order from order-service"]
+    Agent --> Events["get_order_events<br/>reads the order events from the Redis streams"]
+    Agent --> Runbook["search_runbook<br/>keyword search of the runbook"]
+    Agent --> Gate{{"Human approval<br/>+ audit log"}}
+    Gate --> Republish["republish_order_placed<br/>re-sends OrderPlaced for a stuck order"]
+```
+
+</details>
+
+| Question | Tools the agent calls |
+|---|---|
+| Why did order X fail? | `get_order_status`, then `get_order_events` |
+| How do I fix this problem? | `search_runbook` |
+| Order X is stuck | `get_order_status`, `get_order_events`, `search_runbook`, then `republish_order_placed` after you approve |
+
 ### Quality and cost
 - 26 unit tests (mock-based, no API calls) and 3 evals that check the agent's answers.
 - Every run prints steps, tokens, tool calls and estimated cost.
