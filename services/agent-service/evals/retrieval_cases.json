@@ -1,0 +1,110 @@
+[
+  {
+    "question": "A customer says they cannot pay for a big order",
+    "expected": "Payment failed over the limit"
+  },
+  {
+    "question": "Why was the payment rejected for a 3000 order?",
+    "expected": "Payment failed over the limit"
+  },
+  {
+    "question": "There were not enough laptops in the warehouse",
+    "expected": "Insufficient stock"
+  },
+  {
+    "question": "The quantity asked is more than we have",
+    "expected": "Insufficient stock"
+  },
+  {
+    "question": "Stock was reserved but nothing happened afterwards",
+    "expected": "Order stuck after stock reserved"
+  },
+  {
+    "question": "Payment service was stopped and the order is waiting",
+    "expected": "Order stuck after stock reserved"
+  },
+  {
+    "question": "Nothing happened after the customer clicked buy, only OrderPlaced",
+    "expected": "Order stuck in pending"
+  },
+  {
+    "question": "Was the inventory given back when the payment declined?",
+    "expected": "Was the stock released after a payment failure"
+  },
+  {
+    "question": "The customer got two emails for one order",
+    "expected": "Duplicate events after a retry"
+  },
+  {
+    "question": "Messages that failed three times, where do they go?",
+    "expected": "Dead letter stream"
+  },
+  {
+    "question": "Everything worked and the order finished",
+    "expected": "Order completed successfully"
+  },
+  {
+    "question": "The status call gives 404 for my order",
+    "expected": "Order not found when checking status"
+  },
+  {
+    "question": "localhost refuses the connection on the order port",
+    "expected": "Connection refused on localhost 5001"
+  },
+  {
+    "question": "A pod keeps crashing after restart",
+    "expected": "Pod in Error or CrashLoopBackOff"
+  },
+  {
+    "question": "Log says the connection was closed by the server",
+    "expected": "Redis connection closed by server"
+  },
+  {
+    "question": "The agent cannot talk to Redis from my laptop, certificate error",
+    "expected": "Cannot connect to Redis from the laptop"
+  },
+  {
+    "question": "The agent will not retry my completed order",
+    "expected": "Retry was refused"
+  },
+  {
+    "question": "Where can I see who approved the retry?",
+    "expected": "Where the retry is recorded"
+  },
+  {
+    "question": "The agent ran out of steps before answering",
+    "expected": "Agent stopped after 5 steps"
+  },
+  {
+    "question": "Anthropic authentication error when I run ask.py",
+    "expected": "Agent cannot answer because the API key is missing"
+  },
+  {
+    "question": "How do I add more items to inventory for testing?",
+    "expected": "Stock is too low for new orders"
+  },
+  {
+    "question": "Container image cannot be downloaded from the registry",
+    "expected": "Image pull error after a deploy"
+  },
+  {
+    "question": "Build failed on pytest in the pipeline",
+    "expected": "Jenkins build failed at the Test stage"
+  },
+  {
+    "question": "flake8 complains about a long line",
+    "expected": "GitHub Actions lint failed"
+  },
+  {
+    "question": "The Render address says Not Found",
+    "expected": "Render service shows Not Found"
+  },
+  {
+    "question": "What is the weather in Greensboro today?",
+    "expected": null
+  },
+  {
+    "question": "Best pizza recipe",
+    "expected": null
+  }
+]
