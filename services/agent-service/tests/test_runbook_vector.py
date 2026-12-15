@@ -42,6 +42,14 @@ class FakeEmbedding(chromadb.EmbeddingFunction):
     def name():
         return "fake-topic-embedding"
 
+    
+    def get_config(self):
+        return {}
+
+    @staticmethod
+    def build_from_config(config):
+        return FakeEmbedding()
+
 
 def test_vector_returns_the_closest_section(tmp_path):
     from tools.runbook_vector import search_runbook_vector
@@ -54,6 +62,7 @@ def test_vector_returns_the_closest_section(tmp_path):
 
 def test_vector_cutoff_removes_far_sections(tmp_path):
     from tools.runbook_vector import search_runbook_vector
-    result = search_runbook_vector("payment over the limit", path=_write(tmp_path),
-                                   embedding_function=FakeEmbedding(), max_distance=0.0001)
+    # "stock" is about a different topic than both sections, so both are farther than 0.1
+    result = search_runbook_vector("stock", path=_write(tmp_path),
+                                   embedding_function=FakeEmbedding(), max_distance=0.1)
     assert result["sections"] == []
